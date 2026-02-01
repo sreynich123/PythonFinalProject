@@ -1,0 +1,42 @@
+{% extends 'master.html' %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+<div class="order-success" style="padding: 40px; text-align:center;">
+    <h1>🎉 Order Placed Successfully!</h1>
+    <p>Thank you, <strong>{{ full_name }}</strong>! Your order has been received.</p>
+    <p>Order ID: <strong>#{{ order_id }}</strong></p>
+
+    <h3>Order Summary</h3>
+    <table style="margin:auto; border-collapse: collapse; width: 60%;">
+        <thead>
+            <tr style="background-color:#f2f2f2;">
+                <th style="padding: 10px; border: 1px solid #ccc;">Product</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Qty</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Price</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ccc;">{{ item.title }}</td>
+                <td style="padding: 10px; border: 1px solid #ccc;">{{ item.qty }}</td>
+                <td style="padding: 10px; border: 1px solid #ccc;">${{ "%.2f"|format(item.price) }}</td>
+                <td style="padding: 10px; border: 1px solid #ccc;">${{ "%.2f"|format(item.subtotal) }}</td>
+            </tr>
+            {% endfor %}
+            <tr style="font-weight:bold;">
+                <td colspan="3" style="padding: 10px; border: 1px solid #ccc; text-align:right;">Total</td>
+                <td style="padding: 10px; border: 1px solid #ccc;">${{ "%.2f"|format(total) }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top:20px;">
+        <a href="{{ url_for('home') }}" class="btn btn-primary" style="padding:10px 20px; text-decoration:none; color:white;">Continue Shopping</a>
+        <a href="{{ url_for('cart') }}" class="btn btn-secondary" style="padding:10px 20px; text-decoration:none; color:white;">View Cart</a>
+    </p>
+</div>
+{% endblock %}

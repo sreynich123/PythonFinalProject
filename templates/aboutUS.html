@@ -1,0 +1,66 @@
+{% extends 'master.html' %}
+{% block content %}
+
+  <main class="about-container">
+    <section class="about-hero">
+      <div class="about-hero-content">
+        <h2>Our Story</h2>
+        <p>Fashionista was born from a passion for timeless style and a commitment to making elegant fashion accessible to everyone. Since 2010, we've been curating collections that celebrate individuality and confidence.</p>
+      </div>
+    </section>
+
+    <section class="about-content">
+      <div class="about-text">
+        <h3>Who We Are</h3>
+        <p>At Fashionista, we believe that fashion is more than just clothing—it's a form of self-expression and art. Our team of passionate stylists and fashion enthusiasts work tirelessly to bring you the latest trends while maintaining timeless elegance.</p>
+
+        <p class="quote">"Fashion is not something that exists in dresses only. Fashion is in the sky, in the street, fashion has to do with ideas, the way we live, what is happening."</p>
+
+        <p>We carefully select each piece in our collection, prioritizing quality, sustainability, and style. Our mission is to help you look and feel your best, no matter the occasion.</p>
+
+        <p>With a focus on inclusive sizing and diverse styles, we celebrate all bodies and personal expressions. Fashion should be fun, empowering, and accessible to everyone.</p>
+
+        <div class="signature">Sarah Johnson, Founder</div>
+      </div>
+      <div class="about-image">
+        <img src="/static/img/Screenshot%202025-08-04%20110743.png">
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <div class="divider"></div>
+
+    <section class="values-section">
+      <h3 class="section-title">Our Values</h3>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-icon">✓</div>
+          <h4>Quality Craftsmanship</h4>
+          <p>We believe in offering only the highest quality garments that stand the test of time, paying attention to every detail in construction and finishing.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon">♻</div>
+          <h4>Sustainability</h4>
+          <p>We're committed to ethical sourcing and reducing our environmental footprint through responsible manufacturing and packaging practices.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon">❤</div>
+          <h4>Inclusivity</h4>
+          <p>Fashion is for every body, and we celebrate diversity in all its forms through extended sizing and diverse representation.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function countCartItem(){
+        let carts_count = (JSON.parse(localStorage.getItem('carts') ?? '[]')).length
+        document.getElementById('btn_cart').innerText = `cart(${carts_count})`;
+    }
+    countCartItem()
+  </script>
+{% endblock %}

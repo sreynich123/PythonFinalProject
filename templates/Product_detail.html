@@ -1,0 +1,148 @@
+{% extends 'master.html' %}
+
+{% block title %}{{ product.name }} - Fashion Store{% endblock %}
+
+{% block content %}
+
+<div class="product-detail-container">
+
+    <!-- ================= IMAGE GALLERY ================= -->
+    <div class="product-gallery">
+
+        <div class="main-image">
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                 alt="{{ product.name }}"
+                 id="zoom-image">
+        </div>
+
+        <div class="thumbnail-container">
+            <div class="thumbnail active"
+                 data-image="{{ url_for('static', filename='uploads/' ~ product.image) }}">
+                <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                     alt="{{ product.name }}">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= PRODUCT INFO ================= -->
+    <div class="product-info">
+
+        <h1 class="data-title">{{ product.name }}</h1>
+
+        <div class="price-section">
+            <span class="current-price">${{ "%.2f"|format(product.price) }}</span>
+            {% if product.old_price %}
+                <span class="old-price">${{ "%.2f"|format(product.old_price) }}</span>
+                <span class="discount-badge">
+                    -{{ ((product.old_price - product.price) / product.old_price * 100)|round }}%
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="product-description">
+            <h3>Description</h3>
+            <p>{{ product.description }}</p>
+        </div>
+
+        <!-- ================= QUANTITY ================= -->
+        <div class="quantity-selector">
+            <h3>Quantity</h3>
+            <div class="quantity-control">
+                <button type="button" class="quantity-btn minus">-</button>
+                <input type="number" value="1" min="1" max="10" class="quantity-input">
+                <button type="button" class="quantity-btn plus">+</button>
+            </div>
+        </div>
+
+        <!-- ================= ACTION BUTTONS ================= -->
+        <div class="action-buttons">
+            <button class="btn-add-to-cart"
+                    data-id="{{ product.id }}"
+                    data-title="{{ product.name }}"
+                    data-price="{{ product.price }}"
+                    data-image="{{ url_for('static', filename='uploads/' ~ product.image) }}">
+                Add to Cart
+            </button>
+        </div>
+
+        <!-- ================= META ================= -->
+        <div class="product-meta">
+            <div class="meta-item">
+                <span class="meta-label">SKU:</span>
+                <span class="meta-value">FS{{ "%04d"|format(product.id) }}</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Category:</span>
+                <span class="meta-value">{{ product.category }}</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Availability:</span>
+                <span class="meta-value in-stock">
+                    In Stock ({{ product.stock }} items)
+                </span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block customer_script %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* ================= THUMBNAIL ================= */
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function () {
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('zoom-image').src = this.dataset.image;
+        });
+    });
+
+    /* ================= QUANTITY ================= */
+    const qtyInput = document.querySelector('.quantity-input');
+
+    document.querySelector('.quantity-btn.minus').onclick = () => {
+        if (qtyInput.value > 1) qtyInput.value--;
+    };
+
+    document.querySelector('.quantity-btn.plus').onclick = () => {
+        if (qtyInput.value < 10) qtyInput.value++;
+    };
+
+    /* ================= ADD TO CART ================= */
+    document.querySelector('.btn-add-to-cart').addEventListener('click', function () {
+
+        let carts = JSON.parse(localStorage.getItem('carts')) || [];
+
+        const product = {
+            id: this.dataset.id,
+            title: this.dataset.title,
+            qty: parseInt(qtyInput.value),
+            price: parseFloat(this.dataset.price),
+            image: this.dataset.image
+        };
+
+        const index = carts.findIndex(item => item.id === product.id);
+
+        if (index !== -1) {
+            carts[index].qty += product.qty;
+        } else {
+            carts.push(product);
+        }
+
+        localStorage.setItem('carts', JSON.stringify(carts));
+
+        if (typeof countCartItem === 'function') {
+            countCartItem();
+        }
+
+        alert(product.title + ' added to cart!');
+    });
+
+});
+</script>
+{% endblock %}

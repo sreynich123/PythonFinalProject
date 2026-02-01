@@ -1,0 +1,129 @@
+{% extends 'admin/dashboard.html' %}
+{% block content %}
+
+<!-- HEADER -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-4">
+      <div class="col-lg-6">
+        <h1 class="dashboard-title">Dashboard</h1>
+      </div>
+      <div class="col-lg-6 d-flex justify-content-end align-items-center">
+        <!-- Profile info + Logout -->
+        <div class="d-flex align-items-center">
+          {% if user.photo %}
+            <img src="{{ url_for('static', filename='uploads/' ~ user.photo) }}"
+                 class="rounded-circle me-2"
+                 style="width:50px; height:50px; object-fit:cover; border:2px solid #fff;">
+          {% else %}
+            <img src="{{ url_for('static', filename='img/default-avatar.png') }}"
+                 class="rounded-circle me-2"
+                 style="width:50px; height:50px; object-fit:cover; border:2px solid #fff;">
+          {% endif %}
+{#          <div class="text-end me-3">#}
+{#            <p class="mb-0 fw-bold">{{ user.username }}</p>#}
+{#            <small class="text-muted">{{ user.email }}</small>#}
+{#          </div>#}
+          <!-- Logout button -->
+         <a href="{{ url_for('logout_user') }}" class="btn btn-outline">
+        <i class="fas fa-sign-out-alt me-1"></i>
+        </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 1 : KEY METRICS -->
+    <div class="row">
+
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stat-card bg-blue">
+          <p>Total Customers</p>
+          <h2>1,024</h2>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stat-card bg-green">
+          <p>Orders Today</p>
+          <h2>124</h2>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stat-card bg-purple">
+          <p>Revenue Today</p>
+          <h2>$5,230</h2>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 col-sm-12">
+        <div class="stat-card bg-orange">
+          <p>Products in Stock</p>
+          <h2>1,240</h2>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <div class="container-fluid">
+
+    <!-- ROW 2 : SALES OVERVIEW -->
+    <div class="row">
+      <div class="col-lg-12">
+
+        <div class="card dashboard-card">
+          <div class="card-body">
+            <h5 class="section-title">Sales & Operations Overview</h5>
+
+            <table class="table overview-table">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Value</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Orders Processed Today</td>
+                  <td>124</td>
+                  <td class="status-success">Smooth</td>
+                </tr>
+                <tr>
+                  <td>Revenue Today</td>
+                  <td>$5,230</td>
+                  <td class="status-success">On Track</td>
+                </tr>
+                <tr>
+                  <td>Pending Shipments</td>
+                  <td>12</td>
+                  <td class="status-warning">Needs Attention</td>
+                </tr>
+                <tr>
+                  <td>Products Low in Stock</td>
+                  <td>3</td>
+                  <td class="status-alert">Critical</td>
+                </tr>
+                <tr>
+                  <td>Unread Customer Messages</td>
+                  <td>5</td>
+                  <td class="status-normal">Normal</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

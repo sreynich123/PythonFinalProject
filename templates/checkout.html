@@ -1,0 +1,74 @@
+{% extends 'master.html' %}
+{% block content %}
+<div class="checkout-container">
+  <h3 class="mb-4">Checkout</h3>
+  <div class="row">
+    <div class="col-md-7">
+        <form action="{{ url_for('place_order') }}" method="post">
+
+
+        <h4>Shipping Information</h4>
+        <div class="form-group mb-3">
+          <label>Full Name:</label>
+          <input name="full_name" required type="text" class="form-control" value="{{ full_name }}">
+        </div>
+        <div class="form-group mb-3">
+          <label>Email:</label>
+          <input name="email" required type="email" class="form-control" value="{{ email }}">
+        </div>
+        <div class="form-group mb-3">
+          <label>Phone:</label>
+          <input name="phone" required type="text" class="form-control" value="{{ phone }}">
+        </div>
+        <div class="form-group mb-3">
+          <label>Address:</label>
+          <textarea name="address" class="form-control" style="height: 100px">{{ address }}</textarea>
+        </div>
+
+        <!-- Hidden input to store cart -->
+        <input type="hidden" id="cart_item" name="cart_item">
+        <hr>
+        <button type="submit" class="btn btn-place-order">Place Order</button>
+      </form>
+    </div>
+
+    <div class="col-md-5">
+      <div class="order-summary">
+        <h5>Order Summary</h5>
+        <div id="item_box"></div>
+        <div class="summary-line total mt-2">
+          <h3>Total: $<span id="label_total_USD">0</span></h3>
+        </div>
+        <div class="Back_to_cart mt-3">
+          <a href="/product" class="btn btn-back">Back to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block customer_script %}
+<script>
+// Load cart from localStorage
+let item_box = document.getElementById('item_box')
+let carts = JSON.parse(localStorage.getItem('carts') ?? '[]')
+document.getElementById('cart_item').value = JSON.stringify(carts)
+
+let cart_item_html = ``
+let total = 0
+carts.forEach((item) => {
+    let item_total = item.price * item.qty
+    total += item_total
+    cart_item_html += `
+      <div class="summary-line">
+        <span class="title">${item.title}</span>
+        <span>${item.price} x ${item.qty} = <strong>${item_total.toFixed(2)}</strong></span>
+      </div>
+    `
+})
+item_box.innerHTML = cart_item_html
+
+document.getElementById('label_total_USD').innerText = total.toFixed(2)
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'admin/dashboard.html' %}
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="dashboard-title">
+        {% if status == 'add' %}Add Category{% else %}Edit Category{% endif %}
+      </h1>
+      <a href="{{ url_for('category') }}" class="btn btn-outline-primary ">
+          <i class="fas fa-arrow-right"></i> Back to Categories
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN FORM -->
+<div class="content">
+  <div class="container-fluid">
+    <div class="card border-0 shadow-sm p-3 w-100">
+      <div class="card-body">
+
+        <!-- FORM -->
+        <form action="{{ url_for('category_create') }}" method="post">
+
+          <!-- Hidden inputs for edit -->
+          <input type="hidden" name="status" value="{{ status }}">
+          <input type="hidden" name="category_id" value="{{ category.id if category }}">
+
+          <!-- Category Name -->
+          <div class="mb-3">
+            <label for="name" class="form-label"><i class="fas fa-tag me-1"></i> Category Name</label>
+            <input type="text" id="name" name="name" class="form-control"
+                   placeholder="Enter category name" value="{{ category.name if category else '' }}" required>
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="d-flex justify-content-between mt-4">
+            <button type="reset" class="btn btn-outline-danger"><i class="fas fa-undo me-1"></i> Reset</button>
+            {% if status == 'add' %}
+              <button type="submit" class="btn btn-success"><i class="fas fa-save me-1"></i> Save Category</button>
+            {% else %}
+              <button type="submit" class="btn btn-warning"><i class="fas fa-save me-1"></i> Update Category</button>
+            {% endif %}
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

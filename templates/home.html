@@ -1,0 +1,130 @@
+{% extends 'master.html'%}
+
+{% block content %}
+
+<!-- ================= HERO SLIDER ================= -->
+<section class="hero-slider">
+    <div class="slide active"
+         style="background-image:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f')">
+        <div class="hero-text">New Season • New Style</div>
+    </div>
+
+    <div class="slide"
+         style="background-image:url('https://fashionista.com/.image/ar_4:3%2Cc_fill%2Ccs_srgb%2Cfl_progressive%2Cq_auto:good%2Cw_1200/MjE1OTE4MjEyMTU0NDAyMzIz/resort-2026-trends.jpg')">
+        <div class="hero-text">Discover Latest Trends</div>
+    </div>
+
+    <div class="slide"
+         style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d')">
+        <div class="hero-text">Fashion That Defines You</div>
+    </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products">
+    {% for product in products %}
+    <div class="product">
+        <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+             alt="{{ product.name }}">
+
+        <div class="product-info">
+            <a href="/product/{{ product.id }}" class="product-title-link">
+                <h3>{{ product.name }}</h3>
+            </a>
+
+            <p>${{ "%.2f"|format(product.price|float) }}</p>
+
+            <input type="button"
+                   class="btn btn-cart btn-add-to-cart"
+                   value="Add to Cart"
+                   data-id="{{ product.id }}"
+                   data-title="{{ product.name }}"
+                   data-price="{{ product.price }}"
+                   data-image="{{ url_for('static', filename='uploads/' ~ product.image) }}">
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}
+
+{% block customer_script %}
+<script>
+/* ================= HERO SLIDER ================= */
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+setInterval(() => {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+}, 4000);
+
+/* ================= CART ================= */
+let carts = JSON.parse(localStorage.getItem('carts')) || [];
+
+document.querySelectorAll('.btn-add-to-cart').forEach(btn => {
+    btn.addEventListener('click', function () {
+
+        const product = {
+            id: this.dataset.id,
+            title: this.dataset.title,
+            qty: 1,
+            price: parseFloat(this.dataset.price),
+            image: this.dataset.image
+        };
+
+        const index = carts.findIndex(item => item.id === product.id);
+
+        if (index !== -1) {
+            carts[index].qty += 1;
+        } else {
+            carts.push(product);
+        }
+
+        localStorage.setItem('carts', JSON.stringify(carts));
+
+        // Update cart counter silently if exists
+        if (typeof countCartItem === "function") {
+            countCartItem();
+        }
+
+        // ✅ Removed alert - silent add to cart
+        // alert(product.title + " added to cart");  <-- remove this line
+    });
+});
+</script>
+
+<style>
+/* ================= HERO SLIDER STYLE ================= */
+.hero-slider {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.hero-text {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 2px 5px rgba(0,0,0,.7);
+}
+</style>
+{% endblock %}

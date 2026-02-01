@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fashion Boutique</title>
+    {% include 'Share/Style.html'%}
+
+</head>
+<body>
+  <header>
+    <h1>Fashionista</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/product">Product</a>
+      <a href="/support">Support</a>
+      <a href="/aboutUS">About Us</a>
+    </nav>
+      <div class="Search">
+          <input class="btn btn-Search" type="search" placeholder="Search" aria-label="Search">
+          <a href="/cart" id="btn_cart" class="btn btn-cart" type="button">cart(0)</a>
+      </div>
+  </header>
+
+  {% block content %}
+
+  {% endblock %}
+  <footer>
+    {% include 'Share/Script.html' %}
+
+  </footer>
+ {% block customer_script %}
+
+ {% endblock %}
+<script>
+    function countCartItem(){
+        let carts_count = (JSON.parse(localStorage.getItem('carts') ?? '[]')).length
+        document.getElementById('btn_cart').innerText = `cart(${carts_count})`;
+    }
+    countCartItem()
+
+</script>
+
+</body>
+</html>

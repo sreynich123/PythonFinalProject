@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+{% for item in color %}
+    <div
+        style="
+                height: 100px;
+                width: 100px;
+                border: 5px solid {{ item }};
+                float: left;
+                margin: 5px;
+    ">
+    {{ loop.index }}.{{ item }}
+    </div>
+{% endfor %}
+</body>
+</html>

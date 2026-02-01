@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invoice</title>
+  <style>
+      /* General Layout */
+body {
+    background: #f4f6f9;
+    font-family: "Georgia", "Times New Roman", serif;
+    color: #333;
+}
+
+.invoice-container {
+    background: #fff;
+    padding: 40px 50px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.invoice-header {
+    border-bottom: 2px solid #5a2d82;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.invoice-header h2 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #5a2d82;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.invoice-header p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+/* Section Titles */
+.invoice-section h5 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #444;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+/* Customer Info */
+.invoice-section p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+/* Table */
+.table {
+    margin-top: 15px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+}
+
+.table thead {
+    background: #efefef;
+    color: #222;
+    font-weight: bold;
+}
+
+.table td,
+.table th {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+/* Totals */
+.invoice-summary {
+    margin-top: 25px;
+    text-align: right;
+    font-size: 16px;
+}
+
+.invoice-summary p {
+    margin: 5px 0;
+    font-weight: bold;
+    color: #000;
+}
+
+.invoice-summary strong {
+    color: #5a2d82;
+}
+
+/* Actions */
+.invoice-actions {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.btn {
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: #5a2d82;
+    border: none;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #452060;
+}
+
+/* Outline Button */
+.btn-outline-secondary {
+    border: 1px solid #5a2d82;
+    color: #5a2d82;
+    background: none;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #5a2d82;
+    color: #fff;
+}
+
+/* Print Mode */
+@media print {
+    body {
+        background: #fff;
+    }
+    .invoice-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+    }
+    .invoice-actions {
+        display: none;
+    }
+}
+
+  </style>
+
+<div class="invoice-container my-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <!-- Header -->
+            <div class="invoice-header text-center mb-4">
+                <h2>Invoice</h2>
+                <p>Thank you for your order!</p>
+            </div>
+
+            <!-- Customer Info -->
+
+            <div class="invoice-section">
+                <h5>Customer Information</h5>
+                <p><strong>Name:</strong> {{ full_name }}</p>
+                <p><strong>Email:</strong> {{ email }}</p>
+                <p><strong>Phone:</strong> {{ phone }}</p>
+                <p><strong>Address:</strong> {{ address }}</p>
+                <hr>
+            </div>
+
+            <!-- Order Details -->
+ <div class="invoice-section">
+                <h5>Order Details</h5>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+
+                        </tr>
+                    </thead>
+                      <tbody>
+  {% if items %}
+    {% for item in items %}
+      <tr>
+        <td>{{ item.title }}</td>
+        <td>${{ "%.2f"|format(item.price|float) }}</td>
+        <td>{{ item.qty }}</td>
+        <td>${{ "%.2f"|format(item.price|float * item.qty|int) }}</td>
+      </tr>
+    {% endfor %}
+  {% else %}
+    <tr>
+      <td colspan="4" style="text-align: center;">No items in this order</td>
+    </tr>
+  {% endif %}
+</tbody>
+
+                </table>
+            </div>
+            <!-- Totals -->
+           <table class="totals">
+          <tr>
+            <td class="label">Total:</td>
+            <td class="value">
+              <strong>{{ total }}</strong><br>
+            </td>
+          </tr>
+        </table>
+
+            <!-- Actions -->
+            <div class="invoice-actions text-center mt-4">
+{#                <a href="/" class="btn btn-primary">Continue Shopping</a>#}
+                <button class="btn btn-outline-secondary" onclick="window.print()">Print Invoice</button>
+            </div>
+        </div>
+    </div>
+</div>
+
